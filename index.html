@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL MOTORS | Luxury Car Dealership</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#090b0d;
+ --panel:#121619;
+ --gold:#c9a66b;
+ --white:#f7f5f0;
+ --muted:#9b9b98;
+}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:90%;max-width:1250px;margin:auto}
+
+/* NAVBAR */
+header{
+ position:fixed;top:0;width:100%;z-index:100;
+ background:rgba(9,11,13,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid #ffffff12;
+}
+nav{
+ height:85px;display:flex;align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-family:'Playfair Display',serif;
+ font-size:27px;letter-spacing:3px;
+ color:var(--gold);
+}
+.logo span{color:white}
+.nav-links{display:flex;gap:35px;list-style:none}
+.nav-links a{font-size:13px;color:#ccc;transition:.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn,.primary-btn{
+ background:var(--gold);color:#101010;
+ padding:14px 23px;border:0;
+ font-weight:700;font-size:12px;
+ letter-spacing:1px;transition:.3s;
+}
+.nav-btn:hover,.primary-btn:hover{
+ background:#f0d5a5;transform:translateY(-3px)
+}
+.menu{display:none;color:white;font-size:26px;background:none;border:0}
+
+/* HERO */
+.hero{
+ min-height:780px;height:100vh;
+ display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:
+ linear-gradient(90deg,#080a0ceF 0%,#080a0c9c 48%,#080a0c18 100%),
+ url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=2000') center/cover;
+}
+.hero-content{max-width:650px;padding-top:70px}
+.eyebrow{
+ color:var(--gold);letter-spacing:5px;
+ font-size:11px;font-weight:700;
+ margin-bottom:25px;
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(48px,7vw,88px);
+ line-height:1.08;margin-bottom:25px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#c4c4c0;line-height:1.9;
+ max-width:480px;font-size:15px;
+ margin-bottom:35px;
+}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.outline-btn{
+ border:1px solid #ffffff70;
+ padding:14px 23px;font-size:12px;
+ letter-spacing:1px;transition:.3s;
+}
+.outline-btn:hover{border-color:var(--gold);color:var(--gold)}
+.hero-bottom{
+ position:absolute;bottom:35px;left:5%;
+ color:#aaa;font-size:11px;letter-spacing:3px;
+}
+
+/* STATS */
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ padding:40px 0;border-bottom:1px solid #ffffff17;
+}
+.stat{text-align:center;border-right:1px solid #ffffff17}
+.stat:last-child{border:0}
+.stat h2{color:var(--gold);font-size:32px}
+.stat p{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:8px}
+
+/* GENERAL */
+section{padding:105px 0}
+.section-top{text-align:center;margin-bottom:50px}
+.section-top h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(32px,4vw,48px);
+ margin:12px 0;
+}
+.section-top p{color:var(--muted);font-size:14px}
+.gold-line{width:55px;height:2px;background:var(--gold);margin:20px auto}
+
+/* INVENTORY */
+.inventory{background:#0d1012}
+.filters{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin-bottom:40px;
+}
+.filters button{
+ padding:11px 22px;border:1px solid #34383a;
+ background:transparent;color:#ccc;
+ font-size:12px;transition:.3s;
+}
+.filters button.active,.filters button:hover{
+ background:var(--gold);color:#111;border-color:var(--gold)
+}
+.car-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:25px;
+}
+.car-card{
+ background:var(--panel);
+ border:1px solid #ffffff10;
+ overflow:hidden;transition:.4s;
+}
+.car-card:hover{
+ transform:translateY(-9px);
+ border-color:#c9a66b70;
+}
+.car-img{height:230px;overflow:hidden;position:relative}
+.car-img img{
+ width:100%;height:100%;object-fit:cover;
+ transition:.6s;
+}
+.car-card:hover img{transform:scale(1.08)}
+.car-tag{
+ position:absolute;top:16px;left:16px;
+ background:var(--gold);color:#111;
+ font-size:10px;padding:7px 12px;font-weight:700;
+}
+.car-info{padding:24px}
+.car-info h3{
+ font-family:'Playfair Display',serif;font-size:23px;
+ margin-bottom:9px;
+}
+.car-info p{color:var(--muted);font-size:12px}
+.car-meta{
+ display:flex;justify-content:space-between;
+ margin:22px 0;padding:15px 0;
+ border-top:1px solid #ffffff12;
+ border-bottom:1px solid #ffffff12;
+ color:#bbb;font-size:11px;
+}
+.car-bottom{display:flex;align-items:center;justify-content:space-between}
+.price{font-size:21px;color:var(--gold);font-weight:700}
+.details{
+ border:1px solid var(--gold);padding:10px 15px;
+ color:var(--gold);font-size:11px;
+ background:transparent;transition:.3s;
+}
+.details:hover{background:var(--gold);color:#111}
+.no-results{display:none;text-align:center;color:var(--muted);padding:30px}
+
+/* FEATURE */
+.feature{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:65px;align-items:center;
+}
+.feature-image{height:480px;overflow:hidden}
+.feature-image img{width:100%;height:100%;object-fit:cover}
+.feature-content h2{
+ font-family:'Playfair Display',serif;
+ font-size:45px;line-height:1.2;margin:18px 0;
+}
+.feature-content p{color:var(--muted);line-height:1.9;margin-bottom:25px}
+.feature-list{list-style:none;margin-bottom:30px}
+.feature-list li{padding:12px 0;color:#ddd;border-bottom:1px solid #ffffff14;font-size:13px}
+.feature-list li::before{content:'✦';color:var(--gold);margin-right:12px}
+
+/* EXPERIENCE */
+.experience{
+ background:linear-gradient(90deg,#090b0deF,#090b0d8c),
+ url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800') center/cover fixed;
+ text-align:center;padding:110px 20px;
+}
+.experience h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(35px,5vw,60px);
+ margin:20px auto;max-width:750px;
+}
+.experience p{color:#ccc;margin-bottom:30px;line-height:1.8}
+
+/* TESTIMONIALS */
+.reviews{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.review{
+ background:var(--panel);padding:30px;
+ border:1px solid #ffffff12;
+}
+.stars{color:var(--gold);letter-spacing:4px;margin-bottom:18px}
+.review p{color:#bbb;font-size:13px;line-height:1.9}
+.review h4{margin-top:25px;font-size:14px}
+.review small{color:var(--gold)}
+
+/* CONTACT */
+.contact{
+ background:#0e1113;
+}
+.contact-box{
+ max-width:750px;margin:auto;
+ border:1px solid #ffffff16;
+ padding:40px;
+ background:#14191c;
+}
+.contact-box h3{
+ font-family:'Playfair Display',serif;
+ font-size:30px;margin-bottom:25px;
+}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-form input,.contact-form select,.contact-form textarea{
+ width:100%;padding:15px;
+ background:#090d0f;border:1px solid #303638;
+ color:white;outline:none;font:inherit;font-size:13px;
+}
+.contact-form input:focus,.contact-form textarea:focus{
+ border-color:var(--gold)
+}
+.contact-form textarea{grid-column:1/-1;resize:vertical}
+.contact-form button{grid-column:1/-1}
+
+/* FOOTER */
+footer{padding:55px 0 25px;background:#080a0c}
+.footer-content{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:30px;padding-bottom:40px;
+ border-bottom:1px solid #ffffff18;
+}
+.footer-about{max-width:350px}
+.footer-about p{color:var(--muted);font-size:13px;line-height:1.9;margin-top:17px}
+.footer-links h4{color:var(--gold);margin-bottom:18px}
+.footer-links a{display:block;color:#aaa;font-size:12px;margin:12px 0}
+.footer-links a:hover{color:var(--gold)}
+.copyright{text-align:center;padding-top:25px;color:#777;font-size:11px}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(35px);transition:.8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+ .nav-links{
+ display:none;position:absolute;top:85px;left:0;width:100%;
+ background:#101416;padding:25px;
+ flex-direction:column;gap:22px;
+ }
+ .nav-links.open{display:flex}
+ .menu{display:block}
+ .nav-btn{display:none}
+ .car-grid{grid-template-columns:repeat(2,1fr)}
+ .feature{grid-template-columns:1fr;gap:35px}
+ .reviews{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ nav{height:72px}
+ .logo{font-size:22px}
+ .nav-links{top:72px}
+ .hero{min-height:720px;background-position:60% center}
+ .hero h1{font-size:51px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:30px}
+ .stat:nth-child(2){border:0}
+ .car-grid{grid-template-columns:1fr}
+ section{padding:75px 0}
+ .feature-image{height:300px}
+ .feature-content h2{font-size:35px}
+ .contact-box{padding:22px}
+ .contact-form{grid-template-columns:1fr}
+ .contact-form textarea,.contact-form button{grid-column:1}
+ .hero-bottom{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container">
+  <nav>
+   <a href="#" class="logo">ROYAL<span> MOTORS.</span></a>
+   <ul class="nav-links" id="navLinks">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#inventory">INVENTORY</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#experience">EXPERIENCE</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+   </ul>
+   <a href="#inventory" class="nav-btn">EXPLORE CARS ↗</a>
+   <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </nav>
+ </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content reveal">
+   <div class="eyebrow">THE ART OF AUTOMOTIVE EXCELLENCE</div>
+   <h1>DRIVE YOUR<br><span>DREAMS.</span></h1>
+   <p>
+    Discover an exclusive collection of the world's finest
+    automobiles. Experience luxury, performance and
+    sophistication beyond expectations.
+   </p>
+   <div class="hero-buttons">
+    <a href="#inventory" class="primary-btn">EXPLORE COLLECTION ↗</a>
+    <a href="#about" class="outline-btn">DISCOVER OUR STORY</a>
+   </div>
+  </div>
+ </div>
+ <div class="hero-bottom">LUXURY · PERFORMANCE · EXCELLENCE</div>
+</section>
+
+<!-- STATS -->
+<div class="container">
+ <div class="stats reveal">
+  <div class="stat"><h2>500+</h2><p>PREMIUM CARS</p></div>
+  <div class="stat"><h2>15+</h2><p>YEARS EXPERIENCE</p></div>
+  <div class="stat"><h2>98%</h2><p>HAPPY CLIENTS</p></div>
+  <div class="stat"><h2>25+</h2><p>GLOBAL BRANDS</p></div>
+ </div>
+</div>
+
+<!-- INVENTORY -->
+<section class="inventory" id="inventory">
+ <div class="container">
+  <div class="section-top reveal">
+   <div class="eyebrow">OUR EXCLUSIVE COLLECTION</div>
+   <h2>Find Your Perfect Drive</h2>
+   <div class="gold-line"></div>
+   <p>Exceptional automobiles for extraordinary lifestyles.</p>
+  </div>
+
+  <div class="filters reveal">
+   <button class="active" data-filter="all">ALL CARS</button>
+   <button data-filter="sports">SPORTS</button>
+   <button data-filter="luxury">LUXURY</button>
+   <button data-filter="suv">SUV</button>
+  </div>
+
+  <div class="car-grid" id="carGrid">
+
+   <article class="car-card reveal" data-category="sports">
+    <div class="car-img">
+     <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900" alt="Porsche sports car">
+     <span class="car-tag">BEST SELLER</span>
+    </div>
+    <div class="car-info">
+     <h3>Porsche 911 Carrera</h3>
+     <p>2025 · Automatic · Petrol</p>
+     <div class="car-meta"><span>SPORTS</span><span>3.0L ENGINE</span><span>2 DOORS</span></div>
+     <div class="car-bottom">
+      <span class="price">$128,000</span>
+      <button class="details" data-car="Porsche 911 Carrera">VIEW DETAILS ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="car-card reveal" data-category="luxury">
+    <div class="car-img">
+     <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=900" alt="Mercedes luxury car">
+     <span class="car-tag">PREMIUM</span>
+    </div>
+    <div class="car-info">
+     <h3>Mercedes-Benz S-Class</h3>
+     <p>2025 · Automatic · Hybrid</p>
+     <div class="car-meta"><span>LUXURY</span><span>3.0L ENGINE</span><span>4 DOORS</span></div>
+     <div class="car-bottom">
+      <span class="price">$115,000</span>
+      <button class="details" data-car="Mercedes-Benz S-Class">VIEW DETAILS ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="car-card reveal" data-category="suv">
+    <div class="car-img">
+     <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900" alt="Luxury SUV">
+     <span class="car-tag">NEW ARRIVAL</span>
+    </div>
+    <div class="car-info">
+     <h3>Range Rover Sport</h3>
+     <p>2025 · Automatic · Petrol</p>
+     <div class="car-meta"><span>SUV</span><span>3.0L ENGINE</span><span>5 SEATS</span></div>
+     <div class="car-bottom">
+      <span class="price">$98,000</span>
+      <button class="details" data-car="Range Rover Sport">VIEW DETAILS ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="car-card reveal" data-category="sports">
+    <div class="car-img">
+     <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900" alt="Chevrolet sports car">
+    </div>
+    <div class="car-info">
+     <h3>Chevrolet Corvette</h3>
+     <p>2025 · Automatic · Petrol</p>
+     <div class="car-meta"><span>SPORTS</span><span>6.2L ENGINE</span><span>2 DOORS</span></div>
+     <div class="car-bottom">
+      <span class="price">$92,000</span>
+      <button class="details" data-car="Chevrolet Corvette">VIEW DETAILS ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="car-card reveal" data-category="luxury">
+    <div class="car-img">
+     <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900" alt="BMW luxury car">
+    </div>
+    <div class="car-info">
+     <h3>BMW 7 Series</h3>
+     <p>2025 · Automatic · Hybrid</p>
+     <div class="car-meta"><span>LUXURY</span><span>3.0L ENGINE</span><span>4 DOORS</span></div>
+     <div class="car-bottom">
+      <span class="price">$105,000</span>
+      <button class="details" data-car="BMW 7 Series">VIEW DETAILS ↗</button>
+     </div>
+    </div>
+   </article>
+
+   <article class="car-card reveal" data-category="suv">
+    <div class="car-img">
+     <img src="https://images.unsplash.com/photo-151 SUV?w=900" alt="Luxury SUV" onerror="this.src='https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900'">
+    </div>
+    <div class="car-info">
+     <h3>Luxury SUV Collection</h3>
+     <p>2025 · Automatic · Premium</p>
+     <div class="car-meta"><span>SUV</span><span>4WD</span><span>5 SEATS</span></div>
+     <div class="car-bottom">
+      <span class="price">$89,000</span>
+      <button class="details" data-car="Luxury SUV Collection">VIEW DETAILS ↗</button>
+     </div>
+    </div>
+   </article>
+
+  </div>
+  <div class="no-results" id="noResults">No vehicles found in this category.</div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="container feature">
+  <div class="feature-image reveal">
+   <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000" alt="Premium automotive">
+  </div>
+  <div class="feature-content reveal">
+   <div class="eyebrow">WELCOME TO ROYAL MOTORS</div>
+   <h2>Beyond Driving.<br>It's An Experience.</h2>
+   <p>
+    We believe a vehicle is more than transportation.
+    It represents your personality, ambition and lifestyle.
+    Our carefully selected collection brings together
+    engineering excellence and timeless design.
+   </p>
+   <ul class="feature-list">
+    <li>Carefully selected premium vehicles</li>
+    <li>Professional automotive consultation</li>
+    <li>Transparent purchasing experience</li>
+    <li>Dedicated customer support</li>
+   </ul>
+   <a href="#contact" class="primary-btn">CONTACT OUR TEAM ↗</a>
+  </div>
+ </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+ <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+ <h2>Luxury Is Not Just A Choice. It's A Statement.</h2>
+ <p>Discover the automobile that defines your next chapter.</p>
+ <a href="#inventory" class="primary-btn">EXPLORE OUR COLLECTION ↗</a>
+</section>
+
+<!-- REVIEWS -->
+<section>
+ <div class="container">
+  <div class="section-top reveal">
+   <div class="eyebrow">CLIENT STORIES</div>
+   <h2>What Our Clients Say</h2>
+   <div class="gold-line"></div>
+  </div>
+  <div class="reviews">
+   <div class="review reveal">
+    <div class="stars">★★★★★</div>
+    <p>"An incredible buying experience. The service was professional, and the entire process was smooth."</p>
+    <h4>Alexander Morgan</h4><small>Luxury Car Owner</small>
+   </div>
+   <div class="review reveal">
+    <div class="stars">★★★★★</div>
+    <p>"Beautiful collection, excellent customer service and a genuinely premium experience."</p>
+    <h4>Daniel Williams</h4><small>Premium Client</small>
+   </div>
+   <div class="review reveal">
+    <div class="stars">★★★★★</div>
+    <p>"They helped me find exactly the vehicle I wanted. Highly recommended for luxury automobiles."</p>
+    <h4>James Anderson</h4><small>Verified Customer</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+ <div class="container">
+  <div class="section-top reveal">
+   <div class="eyebrow">LET'S CONNECT</div>
+   <h2>Find Your Dream Car</h2>
+   <div class="gold-line"></div>
+   <p>Our team is ready to help you find your perfect automobile.</p>
+  </div>
+
+  <div class="contact-box reveal">
+   <h3>Request A Consultation</h3>
+   <form class="contact-form" id="contactForm">
+    <input type="text" placeholder="Your Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <select required>
+     <option value="">Select Vehicle Type</option>
+     <option>Sports Car</option>
+     <option>Luxury Sedan</option>
+     <option>SUV</option>
+    </select>
+    <textarea rows="5" placeholder="Tell us which car you are interested in..."></textarea>
+    <button class="primary-btn" type="submit">SEND YOUR REQUEST ↗</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+  <div class="footer-content">
+   <div class="footer-about">
+    <a href="#" class="logo">ROYAL MOTORS.</a>
+    <p>Redefining luxury automotive experiences through exceptional vehicles, timeless style and outstanding service.</p>
+   </div>
+   <div class="footer-links">
+    <h4>EXPLORE</h4>
+    <a href="#home">Home</a>
+    <a href="#inventory">Our Inventory</a>
+    <a href="#about">About Us</a>
+   </div>
+   <div class="footer-links">
+    <h4>SUPPORT</h4>
+    <a href="#contact">Contact Us</a>
+    <a href="#contact">Book Consultation</a>
+    <a href="#experience">Our Experience</a>
+   </div>
+   <div class="footer-links">
+    <h4>CONTACT</h4>
+    <a href="mailto:info@royalmotors.com">info@royalmotors.com</a>
+    <a href="tel:+1234567890">+1 234 567 890</a>
+    <a href="#contact">Visit Our Showroom</a>
+   </div>
+  </div>
+  <div class="copyright">
+   © 2026 ROYAL MOTORS. ALL RIGHTS RESERVED.
+  </div>
+ </div>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+ navLinks.classList.toggle('open');
+ menuBtn.textContent=navLinks.classList.contains('open')?'✕':'☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('open');
+  menuBtn.textContent='☰';
+ });
+});
+
+// VEHICLE FILTER
+const filterButtons=document.querySelectorAll('.filters button');
+const carCards=document.querySelectorAll('.car-card');
+const noResults=document.getElementById('noResults');
+
+filterButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  filterButtons.forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  const category=button.dataset.filter;
+  let visible=0;
+
+  carCards.forEach(card=>{
+   const match=category==='all'||card.dataset.category===category;
+   card.style.display=match?'block':'none';
+   if(match)visible++;
+  });
+
+  noResults.style.display=visible?'none':'block';
+ });
+});
+
+// CAR DETAILS
+document.querySelectorAll('.details').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const car=button.dataset.car;
+  alert('You selected '+car+'. Please contact our team for more information.');
+ });
+});
+
+// CONTACT FORM
+document.getElementById('contactForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ alert('Thank you! Your request has been received in this demo.');
+ e.target.reset();
+});
+
+// SCROLL ANIMATIONS
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
